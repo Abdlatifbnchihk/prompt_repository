@@ -570,7 +570,7 @@ $prompts = $stmt->fetchAll(PDO::FETCH_ASSOC);
               </div>
  
               <!-- Edit / Delete — only for owner -->
-              <?php if ($_SESSION['user_id'] == $prompt['user_id']): ?>
+              <?php if ($_SESSION['user_id'] == $prompt['user_id'] || $_SESSION['role'] === 'admin'): ?>
                 <div class="card-actions">
                   <a href="edit.php?id=<?= $prompt['id'] ?>" class="btn-edit">
                     <i class="bi bi-pencil"></i> Edit
